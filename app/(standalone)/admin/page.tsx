@@ -222,7 +222,7 @@ export default function AdminPage() {
     hotline: "01229922695",
     whatsappNumber: "01229922695",
     facebookUrl: "https://www.facebook.com/SteveSalonHadayek",
-    instagramUrl: "https://www.facebook.com/hammam.elbasha1/",
+    instagramUrl: "https://share.google/CeYUvky5zfB5kXfpb",
     defaultOpenHour: "11:00 AM",
     defaultCloseHour: "01:00 AM",
     weeklyDayOff: "MONDAY",
@@ -309,7 +309,7 @@ export default function AdminPage() {
     price: 1000,
     oldPrice: 1350,
     discountPercent: 26,
-    image: "/offers/offer-vip-1000.jpg",
+    image: "/offers/steve-signature-combo.jpg",
     description: "",
     features: "قص شعر وتدريج عالمي\nتحديد دقن بالموس والبخار\nسشوار وتصفيف احترافي",
     branchId: "",
@@ -1045,7 +1045,7 @@ export default function AdminPage() {
       price: 1000,
       oldPrice: 1350,
       discountPercent: 26,
-      image: "/offers/offer-vip-1000.jpg",
+      image: "/offers/steve-signature-combo.jpg",
       description: "",
       features: "قص شعر وتدريج عالمي\nتحديد دقن بالموس والبخار\nسشوار وتصفيف احترافي",
       branchId: "",
@@ -1071,7 +1071,7 @@ export default function AdminPage() {
       price: offer.price,
       oldPrice: offer.oldPrice || "",
       discountPercent: offer.discountPercent || "",
-      image: offer.image || "/offers/offer-vip-1000.jpg",
+      image: offer.image || "/offers/steve-signature-combo.jpg",
       description: offer.description || "",
       features: featuresStr,
       branchId: offer.branchId || "",
@@ -1625,7 +1625,7 @@ export default function AdminPage() {
           handedTo: isWomenTheme
             ? "أ / ندى المحمدي (مديرة فرع جناح العناية الملكي VIP) 🧖‍♀️"
             : isMenTheme
-            ? "أ / أحمد عبد الرحيم (مدير فرع صالون صالون ستيف) 💈"
+            ? "أ / أحمد عبد الرحيم (مدير فرع صالون ستيف) 💈"
             : "الإدارة العليا (صالون ستيف) 👑",
           notes: "",
         });
@@ -2027,7 +2027,7 @@ export default function AdminPage() {
                 {isWomenTheme
                   ? "لوحة إدارة فرع جناح العناية الملكي VIP (صالون وسبا حريمي) 🧖‍♀️✨"
                   : isMenTheme
-                  ? "لوحة إدارة فرع صالون صالون ستيف VIP (صالون حلاقة رجالي) 💈👑"
+                  ? "لوحة إدارة فرع صالون ستيف VIP (صالون حلاقة رجالي) 💈👑"
                   : "لوحة إدارة صالون ستيف للرجال VIP (المركزية) 👑"}
               </h2>
               <span
@@ -2142,7 +2142,19 @@ export default function AdminPage() {
             <span className="hidden sm:inline">فاحص الطابعة 🖨️</span>
           </button>
 
-          {/* Card 2 QR */}
+          {/* Smart Card Link */}
+          <a
+            href="/card"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-black flex items-center gap-1.5 transition"
+            title="صفحة الكارت الفخم والـ QR والـ PWA"
+          >
+            <QrCode className="w-3.5 h-3.5 text-amber-700" />
+            <span className="hidden md:inline">الكارت الذكي</span>
+          </a>
+
+          {/* Card 2 QR Poster Modal */}
           <button
             onClick={() => setShowQrModal(true)}
             className={`p-2 rounded-xl transition ${
@@ -2150,7 +2162,7 @@ export default function AdminPage() {
                 ? "bg-slate-100 hover:bg-rose-500/10 text-rose-700"
                 : "bg-slate-100 hover:bg-slate-100 text-amber-700"
             }`}
-            title="كارت الـ 2 QR"
+            title="طباعة بوستر الـ QR"
           >
             <QrCode className="w-4 h-4" />
           </button>
@@ -2427,7 +2439,7 @@ export default function AdminPage() {
                     {isWomenTheme
                       ? "خزنة ودرج جناح العناية الملكي وإقفال الوردية 💰"
                       : isMenTheme
-                      ? "خزنة ودرج صالون صالون ستيف وإقفال الوردية 💰"
+                      ? "خزنة ودرج صالون ستيف وإقفال الوردية 💰"
                       : "الخزنة المركزية وحسابات الفروع وإقفال الورديات 💰"}
                   </span>
                   <span className={`text-xs px-2.5 py-0.5 rounded-full font-mono font-bold border ${
@@ -2968,7 +2980,7 @@ export default function AdminPage() {
                   {isWomenTheme
                     ? "عروض وباكدجات جناح العناية الملكي والسبا النسائي (White Friday & VIP) 🧖‍♀️✨"
                     : isMenTheme
-                    ? "عروض وباكدجات صالون صالون ستيف الملكية (White Friday & VIP) 💈👑"
+                    ? "عروض وباكدجات صالون ستيف الملكية (White Friday & VIP) 💈👑"
                     : "العروض والباكدجات الملكية الحصرية (كافة الفروع)"}
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -3009,7 +3021,7 @@ export default function AdminPage() {
                     <div className="relative h-48 w-full bg-white overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={offer.image || "/offers/offer-vip-1000.jpg"}
+                        src={offer.image || "/offers/steve-signature-combo.jpg"}
                         alt={offer.titleAr}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                       />
@@ -3311,7 +3323,7 @@ export default function AdminPage() {
                     {isWomenTheme
                       ? "طاقم خبيرات السبا والحمام المغربي والمستحقات المالية 🧖‍♀️"
                       : isMenTheme
-                      ? "طاقم كباتن وحلاقي صالون صالون ستيف (كراسي الحلاقة) 💈"
+                      ? "طاقم كباتن وحلاقي صالون ستيف (كراسي الحلاقة) 💈"
                       : "طاقم المتخصصين والحسابات والمستحقات المالية (كافة الفروع)"}
                   </span>
                 </h3>
@@ -3373,7 +3385,7 @@ export default function AdminPage() {
                         payType: "SALARY_PLUS_COMMISSION",
                         baseSalary: 6000,
                         commissionRate: 20,
-                        photo: isWomenTheme ? "/ladies/spec-amina.jpg" : "",
+                        photo: "",
                         username: "",
                         password: "",
                       });
@@ -4126,7 +4138,7 @@ export default function AdminPage() {
                     : isWomenTheme
                     ? "قائمة خدمات جناح العناية الملكي والسبا النسائي (صالون وسبا العرائس 🧖‍♀️)"
                     : isMenTheme
-                    ? "قائمة خدمات صالون صالون ستيف (حلاقة وأناقة الرجل 💈)"
+                    ? "قائمة خدمات صالون ستيف (حلاقة وأناقة الرجل 💈)"
                     : "دليل الخدمات التجميلية لكافة الفروع (صالون ستيف & جناح العناية الملكي & ستيف كير)"}
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -4149,7 +4161,7 @@ export default function AdminPage() {
                     price: isNewSkinTheme ? 350 : isWomenTheme ? 250 : 150,
                     durationMinutes: isNewSkinTheme ? 45 : isWomenTheme ? 45 : 30,
                     description: "",
-                    image: isNewSkinTheme ? "/services/steve/تنظيف بشرة هيدرافيشال ملكي.jpg" : isWomenTheme ? "/ladies/ladies-moroccan-bath.jpg" : "",
+                    image: isNewSkinTheme ? "/services/steve/hydrafacial-royal.jpg" : isWomenTheme ? "/services/steve/moroccan-bath.jpg" : "",
                     sortOrder: 0,
                     isActive: true,
                   });
@@ -4183,7 +4195,7 @@ export default function AdminPage() {
                       src={
                         srv.image ||
                         (isWomenTheme
-                          ? "/ladies/ladies-moroccan-bath.jpg"
+                          ? "/services/steve/moroccan-bath.jpg"
                           : "/services/service-fade.webp")
                       }
                       alt={srv.nameAr}
@@ -4287,7 +4299,7 @@ export default function AdminPage() {
                     {isWomenTheme
                       ? "مخزن مستحضرات وخامات جناح العناية الملكي (السبا والعناية بالسيدات 🛍️)"
                       : isMenTheme
-                      ? "مخزن بضاعة وخامات صالون صالون ستيف (العناية بالرجل 💈)"
+                      ? "مخزن بضاعة وخامات صالون ستيف (العناية بالرجل 💈)"
                       : "بضاعة التجميل والمخزن والخامات التشغيلية (كافة الفروع) 🛍️"}
                   </span>
                   <span className={`text-xs px-2.5 py-0.5 rounded-full font-mono font-bold border ${
@@ -4989,7 +5001,7 @@ export default function AdminPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-slate-700 font-bold block mb-1">هاتف صالون صالون ستيف (رجالي):</label>
+                      <label className="text-slate-700 font-bold block mb-1">هاتف صالون ستيف (رجالي):</label>
                       <input
                         type="text"
                         value={settingsForm.hadayekPhone}
@@ -5024,7 +5036,7 @@ export default function AdminPage() {
                         type="text"
                         value={settingsForm.instagramUrl}
                         onChange={(e) => setSettingsForm({ ...settingsForm, instagramUrl: e.target.value })}
-                        placeholder="https://www.facebook.com/hammam.elbasha1/"
+                        placeholder="https://share.google/CeYUvky5zfB5kXfpb"
                         className="w-full py-2 px-3 rounded-xl bg-slate-100 border border-slate-200 text-pink-400 font-mono text-[11px] focus:border-amber-400"
                       />
                     </div>
@@ -5672,7 +5684,7 @@ export default function AdminPage() {
                   <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-amber-400 bg-white shrink-0 flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={offerForm.image || "/offers/offer-vip-1000.jpg"}
+                      src={offerForm.image || "/offers/steve-signature-combo.jpg"}
                       alt="Flyer Preview"
                       className="w-full h-full object-cover"
                     />
@@ -5696,7 +5708,7 @@ export default function AdminPage() {
                       required
                       value={offerForm.image}
                       onChange={(e) => setOfferForm({ ...offerForm, image: e.target.value })}
-                      placeholder="/offers/offer-vip-1000.jpg أو رابط ImgBB"
+                      placeholder="/offers/steve-signature-combo.jpg أو رابط ImgBB"
                       className="w-full py-1 px-2.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-900 font-mono text-[10px] focus:outline-none"
                     />
                   </div>
@@ -5999,7 +6011,7 @@ export default function AdminPage() {
                           <option value="LADIES_SKIN">تنظيف بشرة وهيدروفيشل الذهب 24K ✨</option>
                           <option value="LADIES_HAIR">تصفيف شعر وبروتين وصبغات حريمي 💇‍♀️</option>
                         </optgroup>
-                        <optgroup label="💈 خدمات صالون صالون ستيف (رجالي)">
+                        <optgroup label="💈 خدمات صالون ستيف (رجالي)">
                           <option value="HAIR">شعر وقص كلاسيك ✂️</option>
                           <option value="BEARD">دقن وتحديد بالبخار 🧔</option>
                           <option value="VIP_PACKAGES">باكدجات ملكية وعرسان 👑</option>

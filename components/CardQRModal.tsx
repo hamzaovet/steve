@@ -228,18 +228,34 @@ export default function CardQRModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="no-print flex items-center justify-between gap-3 pt-2">
+        <div className="no-print flex flex-wrap items-center justify-between gap-2.5 pt-2">
           <div className="flex items-center gap-2 text-xs text-emerald-700 font-bold">
-            <CheckCircle2 className="w-4 h-4" />
-            <span>جاهز للطباعة عالية الدقة على ورق كوشيه أو A4</span>
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>جاهز للطباعة أو استخدام الكارت الذكي التفاعلي</span>
           </div>
-          <button
-            onClick={() => window.print()}
-            className="py-2.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs flex items-center gap-2 shadow-lg cursor-pointer"
-          >
-            <Printer className="w-4 h-4 text-amber-400" />
-            <span>طباعة الكارت / البوستر 🖨️</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="/card"
+              className="py-2.5 px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-black text-xs flex items-center gap-1.5"
+            >
+              <Sparkles className="w-4 h-4 text-amber-700" />
+              <span>صفحة الكارت الذكي (/card)</span>
+            </a>
+            <a
+              href="/api/desktop-installer"
+              download="Install-SteveSalon.bat"
+              className="py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs flex items-center gap-1.5"
+            >
+              <span>💻 أيقونة الديسكتوب</span>
+            </a>
+            <button
+              onClick={() => window.print()}
+              className="py-2.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs flex items-center gap-2 shadow-lg cursor-pointer"
+            >
+              <Printer className="w-4 h-4 text-amber-400" />
+              <span>طباعة البوستر 🖨️</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

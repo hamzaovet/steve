@@ -580,7 +580,7 @@ export default function SpecialistChairPage() {
               </span>
             </div>
             <p className="text-xs text-slate-500 font-bold">
-              {specialist?.branchName || currentUser?.branchName || (isWomenTheme ? "فرع جناح العناية الملكي (حريمي وسبا VIP)" : "فرع صالون صالون ستيف للرجال (حدائق القبة)")}
+              {specialist?.branchName || currentUser?.branchName || (isWomenTheme ? "فرع جناح العناية الملكي (حريمي وسبا VIP)" : "فرع صالون ستيف للرجال (حدائق القبة)")}
             </p>
           </div>
         </div>
@@ -861,7 +861,7 @@ export default function SpecialistChairPage() {
                       <div className="w-16 h-16 rounded-xl overflow-hidden border border-amber-400 bg-white shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={offer.image || "/offers/offer-vip-1000.jpg"}
+                          src={offer.image || "/offers/steve-signature-combo.jpg"}
                           alt={offer.titleAr}
                           className="w-full h-full object-cover group-hover:scale-105 transition"
                         />

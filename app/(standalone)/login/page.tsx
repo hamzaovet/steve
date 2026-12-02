@@ -219,8 +219,21 @@ export default function StaffLoginPage() {
           </div>
         </div>
 
-        <div className="flex justify-center pt-1">
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
           <PwaInstallButton />
+          <a
+            href="/card"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-black transition"
+          >
+            <span>🪪 الكارت الذكي &amp; QR</span>
+          </a>
+          <a
+            href="/api/desktop-installer"
+            download="Install-SteveSalon.bat"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-bold transition"
+          >
+            <span>💻 أيقونة الديسكتوب</span>
+          </a>
         </div>
       </div>
     </div>

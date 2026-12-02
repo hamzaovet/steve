@@ -16,9 +16,9 @@ const adapter = new PrismaPg(pool, { schema: "public" });
 const prisma = new PrismaClient({ adapter });
 
 async function seed() {
-  console.log("✂️ Starting STEVE BARBER STUDIO (Hadayek El Kobba) Clean Production Seed...");
+  console.log("✂️ Starting STEVE GENTLEMEN'S STUDIO (Hadayek El Kobba) Fresh Menu Seed...");
 
-  // 1. Clean slate of any old data (if re-run)
+  // 1. Clean slate of any old data
   await prisma.ticket.deleteMany();
   await prisma.booking.deleteMany();
   await prisma.chatMessage.deleteMany();
@@ -85,9 +85,9 @@ async function seed() {
         "شكراً لزيارتكم صالون ستيف للرجال VIP • 2 شارع أحمد عيسى، دير الملاك، حدائق القبة ✂️",
     },
   });
-  console.log("✅ System Settings seeded for STEVE Hadayek El Kobba");
+  console.log("✅ System Settings seeded");
 
-  // 3. Branch (Steve Barber Studio - Hadayek El Kobba)
+  // 3. Branch (Steve Studio - Hadayek El Kobba)
   const steveBranch = await prisma.branch.create({
     data: {
       name: "صالون ستيف للرجال VIP (حدائق القبة)",
@@ -101,7 +101,7 @@ async function seed() {
   });
   console.log("✅ Branch seeded:", steveBranch.name);
 
-  // 4. Strict 4 Single-Word Staff Users (Maestro protected + Manager + Coordinator + Cashier)
+  // 4. Strict 4 Single-Word Staff Users
   await prisma.user.createMany({
     data: [
       {
@@ -148,7 +148,7 @@ async function seed() {
   });
   console.log("✅ 4 Single-word User accounts seeded (maestro, manager, coordinator, cashier)");
 
-  // 5. Master Barber Chairs / Specialists (No extra login accounts needed)
+  // 5. Master Barber Chairs / Specialists (Clean unbranded photos)
   const specialists = [
     {
       name: "كابتن ستيف (كبير المصففين)",
@@ -157,7 +157,7 @@ async function seed() {
       chairNumber: 1,
       commissionRate: 30,
       rating: 5.0,
-      photo: "/services/steve/حلاقة شعر.jpg",
+      photo: "/services/steve/classic-finish.jpg",
     },
     {
       name: "كابتن يوسف ستيف",
@@ -166,7 +166,7 @@ async function seed() {
       chairNumber: 2,
       commissionRate: 25,
       rating: 4.95,
-      photo: "/services/steve/حلاقة دقن بالبخار.jpg",
+      photo: "/services/steve/steam-beard-sculpt.jpg",
     },
     {
       name: "كابتن عمر عادل",
@@ -175,7 +175,7 @@ async function seed() {
       chairNumber: 3,
       commissionRate: 25,
       rating: 4.92,
-      photo: "/services/steve/تنظيف بشرة هيدرافيشال ملكي.jpg",
+      photo: "/services/steve/hydrafacial-royal.jpg",
     },
     {
       name: "كابتن مازن شريف",
@@ -184,7 +184,7 @@ async function seed() {
       chairNumber: 4,
       commissionRate: 25,
       rating: 4.94,
-      photo: "/services/steve/حمام رويال.jpg",
+      photo: "/services/steve/moroccan-bath.jpg",
     },
   ];
 
@@ -207,454 +207,352 @@ async function seed() {
   }
   console.log("✅ 4 Master Barber Chairs seeded");
 
-  // 6. Full Men's Services Catalog linked to real photos in /services/steve/
+  // 6. Original STEVE Gentlemen's Studio Services Menu (24 Curated Services with clean photos)
   const services = [
-    // HAIR & SHAVING
+    // HAIR (4)
     {
-      nameAr: "حلاقة شعر كلاسيك وتدريج عصري (Classic & Fade)",
-      nameEn: "Steve Signature Haircut",
+      nameAr: "قص وتدريج الشعر الكلاسيك والعصري (STEVE Cut & Fade)",
+      nameEn: "Steve Signature Haircut & Fade",
       category: "HAIR",
-      price: 180,
+      price: 160,
       durationMinutes: 30,
-      description: "قص وتدريج احترافي على يد أمهر المصففين مع غسيل وتصفيف وسيشوار.",
-      image: "/services/steve/حلاقة شعر.jpg",
+      description: "تصميم القصة المناسبة لشكل الوجه مع تدريج متقن وغسيل وسيشوار وتصفيف نهائي.",
+      image: "/services/steve/precision-haircut.jpg",
       sortOrder: 1,
     },
     {
-      nameAr: "تحديد وتشذيب الشعر (Hair Lineup)",
-      nameEn: "Precision Hair Lineup",
+      nameAr: "تصفيف وسيشوار احترافي وتثبيت اللوك",
+      nameEn: "Executive Blowdry & Styling",
       category: "HAIR",
-      price: 100,
-      durationMinutes: 15,
-      description: "تحديد وضبط السوالف والرقبة وتنسيق أطراف الشعر بدقة عالية.",
-      image: "/services/steve/تحديد شعر.jpg",
+      price: 80,
+      durationMinutes: 20,
+      description: "غسيل شعر + سيشوار وتصفيف بالمنتجات الإيطالية لإطلالة مثالية طوال اليوم.",
+      image: "/services/steve/blowdry-styling.jpg",
       sortOrder: 2,
     },
     {
-      nameAr: "حلاقة شيفينج (Shaving)",
-      nameEn: "Luxury Wet Shave",
+      nameAr: "تحديد وضبط الجوانب والسوالف السريع",
+      nameEn: "Express Lineup & Perimeter Trim",
       category: "HAIR",
-      price: 150,
-      durationMinutes: 20,
-      description: "حلاقة ناعمة كاملة بالرغوة الدافئة والموس المعقم للاستخدام الواحد.",
-      image: "/services/steve/حلاقة شيفينج.jpg",
+      price: 75,
+      durationMinutes: 15,
+      description: "ضبط السوالف والرقبة وأطراف الشعر بدقة عالية للحفاظ على أناقة القصة.",
+      image: "/services/steve/fade-definition.jpg",
       sortOrder: 3,
     },
     {
-      nameAr: "حلاقة أطفال مريحة (Kids VIP Cut)",
-      nameEn: "Kids Stylish Haircut",
-      category: "KIDS",
-      price: 120,
-      durationMinutes: 25,
-      description: "تجربة حلاقة ممتعة وهادئة للأبطال الصغار بعناية خاصة.",
-      image: "/services/service-kids.jpg",
+      nameAr: "غسيل الشعر مع مساج الديتوكس المنعش لفروة الرأس",
+      nameEn: "Refreshing Scalp Wash & Massage",
+      category: "HAIR",
+      price: 60,
+      durationMinutes: 15,
+      description: "غسيل عميق بشامبو منقّي مع تدليك منعش لفروة الرأس لتخفيف التوتر.",
+      image: "/services/steve/hair-wash-massage.jpg",
       sortOrder: 4,
     },
-    // BEARD
+
+    // BEARD (3)
     {
-      nameAr: "حلاقة وتهذيب الذقن الاحترافي",
-      nameEn: "Classic Beard Grooming",
+      nameAr: "رسم وتحديد اللحية بالبخار والموس الإيطالي",
+      nameEn: "Steam Beard Sculpt & Razor Finish",
       category: "BEARD",
-      price: 100,
-      durationMinutes: 20,
-      description: "تهذيب وتنسيق الذقن وتنعيم الجلد مع كريمات الترطيب بعد الحلاقة.",
-      image: "/services/steve/حلاقة ذقن.jpg",
+      price: 110,
+      durationMinutes: 25,
+      description: "تحديد احترافي لخطوط اللحية بالبخار الدافئ وشفرة معقمة لكل عميل.",
+      image: "/services/steve/steam-beard-sculpt.jpg",
       sortOrder: 5,
     },
     {
-      nameAr: "تحديد ورسم الذقن بالخيط والموس",
-      nameEn: "Razor & Thread Beard Trim",
+      nameAr: "حلاقة الذقن الملكية بالفوطة الساخنة والزيوت",
+      nameEn: "Hot Towel Royal Shave",
       category: "BEARD",
-      price: 100,
-      durationMinutes: 15,
-      description: "رسم هندسي دقيق لخطوط اللحية والخدين باستخدام الموس الإيطالي.",
-      image: "/services/steve/تحديد دقن.jpg",
+      price: 130,
+      durationMinutes: 30,
+      description: "حلاقة ناعمة بطقوس الفوطة الساخنة والباردة وإفتر شيف مهدئ للبشرة.",
+      image: "/services/steve/hot-towel-shave.jpg",
       sortOrder: 6,
     },
     {
-      nameAr: "حلاقة ذقن بالبخار والفوطة الساخنة",
-      nameEn: "Steam Hot Towel Beard Ritual",
+      nameAr: "جلسة بخار وترطيب اللحية بسيروم العود والأرجان",
+      nameEn: "Beard Steam & Elixir Conditioning",
       category: "BEARD",
-      price: 150,
-      durationMinutes: 25,
-      description: "جلسة استرخاء بالبخار الدافئ لتفتيح المسام قبل الحلاقة وترطيب بالزيوت.",
-      image: "/services/steve/حلاقة دقن بالبخار.jpg",
+      price: 95,
+      durationMinutes: 20,
+      description: "تطرية شعر اللحية بالبخار وتغذيته بسيروم الأرجان لمنع الجفاف والحكة.",
+      image: "/services/steve/beard-steam-ritual.jpg",
       sortOrder: 7,
     },
-    // COLOR & KERATIN
+
+    // SKIN_CARE (4)
     {
-      nameAr: "صبغة ذقن طبيعية (أسود أو بني)",
-      nameEn: "Natural Beard Color",
-      category: "COLOR_KERATIN",
-      price: 150,
-      durationMinutes: 25,
-      description: "صبغة أصلية خالية من الأمونيا لإخفاء الشيب ومنح الذقن كثافة طبيعية.",
-      image: "/services/steve/صبغة دقن.jpg",
+      nameAr: "جلسة هيدرافيشال ستيف العميقة للبشرة (9 مراحل)",
+      nameEn: "Steve HydraFacial Deep Cleanse",
+      category: "SKIN_CARE",
+      price: 450,
+      durationMinutes: 45,
+      description: "تنظيف عميق للمسام، إزالة الرؤوس السوداء، وتغذية البشرة بسيروم النضارة الطبي.",
+      image: "/services/steve/hydrafacial-royal.jpg",
       sortOrder: 8,
     },
     {
-      nameAr: "صبغة ذقن ألوان عصرية",
-      nameEn: "Fashion Beard Color",
-      category: "COLOR_KERATIN",
-      price: 450,
-      durationMinutes: 45,
-      description: "تلوين وتفتيح احترافي للذقن بأحدث الدرجات العصرية.",
-      image: "/services/steve/صبغة دقن الوان.jpg",
+      nameAr: "جلسة الكرايو والتبريد العلاجي وشد المسام",
+      nameEn: "Cryo LED Facial Renewal",
+      category: "SKIN_CARE",
+      price: 350,
+      durationMinutes: 40,
+      description: "تقنية التبريد العلاجي مع الإضاءة الحيوية لتهدئة البشرة وتقليل الإجهاد.",
+      image: "/services/steve/cryo-facial.jpg",
       sortOrder: 9,
     },
     {
-      nameAr: "صبغة شعر وإخفاء الشيب (أسود / بني)",
-      nameEn: "Hair Color & Gray Blending",
-      category: "COLOR_KERATIN",
-      price: 250,
-      durationMinutes: 35,
-      description: "صبغات أوروبية تدوم طويلاً بمظهر طبيعي متجانس بدون أثر مزيف.",
-      image: "/services/steve/صبغة شعر.jpg",
+      nameAr: "تنظيف البشرة الكلاسيكي بماسك الفحم المنشط",
+      nameEn: "Activated Charcoal Facial Cleanse",
+      category: "SKIN_CARE",
+      price: 220,
+      durationMinutes: 30,
+      description: "بخار + صنفرة + ماسك الفحم النشط لإزالة الشوائب وتفتيح البشرة.",
+      image: "/services/steve/charcoal-mask.jpg",
       sortOrder: 10,
     },
     {
-      nameAr: "صبغة شعر ألوان وسحب لون احترافي",
-      nameEn: "Full Fashion Hair Dye & Lift",
-      category: "COLOR_KERATIN",
-      price: 650,
-      durationMinutes: 60,
-      description: "سحب لون آمن وتلوين بلاتيني أو رمادي أو ألوان جريئة مع حماية للشعر.",
-      image: "/services/steve/صبغة شعر الوان.jpg",
+      nameAr: "جلسة النضارة الفورية وماسك الذهب لمحيط العين",
+      nameEn: "24K Gold Eye & Skin Recovery",
+      category: "SKIN_CARE",
+      price: 260,
+      durationMinutes: 30,
+      description: "باتشات الذهب والكولاجين لتقليل الهالات ومنح الوجه إشراقة فورية قبل المناسبات.",
+      image: "/services/steve/gold-eye-care.jpg",
       sortOrder: 11,
     },
+
+    // TREATMENT_HAIR (3)
     {
-      nameAr: "فرد ومعالجة الشعر بالبروتين البرازيلي",
-      nameEn: "Brazilian Protein Hair Smoothing",
-      category: "COLOR_KERATIN",
-      price: 1400,
-      durationMinutes: 90,
-      description: "فرد علاجي طبيعي آمن خالٍ من الفورمالين يعيد النعومة والانسيابية.",
-      image: "/services/steve/بروتين وفرد.jpg",
+      nameAr: "جلسة الكافيار الملكي لترميم وتكثيف الشعر",
+      nameEn: "Royal Caviar Hair Repair",
+      category: "TREATMENT_HAIR",
+      price: 480,
+      durationMinutes: 45,
+      description: "علاج غني بمستخلص الكافيار والأحماض الأمينية لإعادة الحيوية للشعر المجهد.",
+      image: "/services/steve/caviar-hair-treatment.jpg",
       sortOrder: 12,
     },
-    // SKIN CARE
     {
-      nameAr: "تنظيف بشرة كلاسيك بالبخار",
-      nameEn: "Classic Facial Cleanse",
-      category: "SKIN_CARE",
-      price: 250,
-      durationMinutes: 30,
-      description: "تنظيف وتقشير سطحي مع بخار لإزالة الشوائب وإشراقة فورية.",
-      image: "/services/steve/تنظيف بشرة عادي.jpg",
+      nameAr: "حمام زيت الأرجان المغربي النقي وتنشيط الجذور",
+      nameEn: "Pure Argan Scalp Oil Spa",
+      category: "TREATMENT_HAIR",
+      price: 180,
+      durationMinutes: 25,
+      description: "تغذية مكثفة لفروة الرأس والشعر الجاف بالزيوت الطبيعية والفيتامينات.",
+      image: "/services/steve/argan-scalp-oil.jpg",
       sortOrder: 13,
     },
     {
-      nameAr: "تنظيف بشرة عميق + ماسك الفحم والكولاجين",
-      nameEn: "Deep Charcoal Facial",
-      category: "SKIN_CARE",
-      price: 400,
-      durationMinutes: 45,
-      description: "تنظيف عميق للمسام وإزالة الرؤوس السوداء مع ترطيب وتغذية متكاملة.",
-      image: "/services/steve/تنظيف بشرة عميق.jpg",
+      nameAr: "جلسة الهير سبا بالبخار الأيوني (Hair Halo Spa)",
+      nameEn: "Ionic Mist Hair Spa Therapy",
+      category: "TREATMENT_HAIR",
+      price: 240,
+      durationMinutes: 30,
+      description: "تفتيح مسام الشعر بالبخار الدقيق لامتصاص الماسكات العلاجية بأعلى كفاءة.",
+      image: "/services/steve/hair-spa-steam.jpg",
       sortOrder: 14,
     },
+
+    // COLOR_KERATIN (2)
     {
-      nameAr: "جلسة هيدرافيشال كلاسيك (HydraFacial)",
-      nameEn: "HydraFacial Classic",
-      category: "SKIN_CARE",
+      nameAr: "بروتين وتنعيم الشعر البرازيلي الخالي من الفورمالين",
+      nameEn: "Brazilian Hair Protein Smoothing",
+      category: "COLOR_KERATIN",
       price: 750,
-      durationMinutes: 55,
-      description: "تقشير مائي عميق وسحب الدهون بالأجهزة الحديثة مع سيروم فيتامينات.",
-      image: "/services/steve/تنظيف بشرة هيدرافيشال.jpg",
+      durationMinutes: 90,
+      description: "فرد وتنعيم آمن للشعر يمنح ملمساً انسيابياً ولمعاناً صحياً يدوم شهوراً.",
+      image: "/services/steve/protein-smoothing.jpg",
       sortOrder: 15,
     },
     {
-      nameAr: "جلسة هيدرافيشال VIP الملكية الكاملة",
-      nameEn: "Royal VIP HydraFacial 11-Step",
-      category: "SKIN_CARE",
-      price: 1400,
-      durationMinutes: 75,
-      description: "بروتوكول متكامل 11 مرحلة لنضارة الوجه والهالات وتجديد خلايا البشرة.",
-      image: "/services/steve/تنظيف بشرة هيدرافيشال ملكي.jpg",
+      nameAr: "صبغة الشعر أو اللحية بتركيبات إيطالية خالية من الأمونيا",
+      nameEn: "Ammonia-Free Natural Hair Color",
+      category: "COLOR_KERATIN",
+      price: 280,
+      durationMinutes: 40,
+      description: "تغطية طبيعية للشيب أو تجديد اللون بألوان متدرجة تحافظ على نعومة الشعر.",
+      image: "/services/service-color.jpg",
       sortOrder: 16,
     },
+
+    // BODY_CARE (2)
     {
-      nameAr: "تنظيف بشرة أكسجينيو (OxyGeneo)",
-      nameEn: "OxyGeneo Oxygen Facial",
-      category: "SKIN_CARE",
-      price: 1100,
-      durationMinutes: 60,
-      description: "تنشيط الأكسجين الطبيعي وتفتيح البشرة وتوحيد اللون فورياً.",
-      image: "/services/steve/تنظيف بشرة اكسجينو.jpg",
+      nameAr: "باديكير ستيف السبا المتكامل للقدمين",
+      nameEn: "Steve VIP Spa Pedicure",
+      category: "BODY_CARE",
+      price: 290,
+      durationMinutes: 40,
+      description: "نقع عطري + إزالة الجلد الميت + صنفرة وترطيب وتدليك القدمين بأدوات معقمة.",
+      image: "/services/steve/vip-pedicure.jpg",
       sortOrder: 17,
     },
-    // BODY CARE & WAXING
     {
-      nameAr: "باديكير يدين رجالي أنيق",
-      nameEn: "Gentlemen's Hand Manicure",
+      nameAr: "مانيكير وعناية اليدين والأظافر التنفيذية",
+      nameEn: "Executive Hand Manicure",
       category: "BODY_CARE",
-      price: 220,
+      price: 190,
       durationMinutes: 30,
-      description: "تهذيب وتلميع الأظافر وإزالة الجلد الميت مع مساج وتنعيم لليدين.",
-      image: "/services/steve/باديكير ايد.jpg",
+      description: "تقليم وتهذيب الأظافر وتنعيم اليدين بمرطبات طبية لمظهر أنيق ومرتب.",
+      image: "/services/steve/executive-manicure.jpg",
       sortOrder: 18,
     },
+
+    // WAXING (1)
     {
-      nameAr: "باديكير قدمين رجالي",
-      nameEn: "Gentlemen's Foot Pedicure",
-      category: "BODY_CARE",
-      price: 320,
-      durationMinutes: 40,
-      description: "عناية متكاملة بالقدمين وتنعيم الكعب وإزالة الجلد الزائد في حوض دافئ.",
-      image: "/services/steve/باديكير رجل.jpg",
+      nameAr: "واكس الوجه والأنف والأذن بالشمع الطبي المهدئ",
+      nameEn: "Soothing Face, Nose & Ear Wax",
+      category: "WAXING",
+      price: 90,
+      durationMinutes: 15,
+      description: "إزالة دقيقة للشعر الزائد بالشمع الحبيبي اللطيف مع جل مهدئ بعد الجلسة.",
+      image: "/services/steve/full-face-wax.jpg",
       sortOrder: 19,
     },
+
+    // VIP_PACKAGES / SPA (4)
     {
-      nameAr: "باديكير يد وقدم متكامل (Combo)",
-      nameEn: "Full Hand & Foot Pedicure",
-      category: "BODY_CARE",
-      price: 480,
-      durationMinutes: 60,
-      description: "باقة العناية الشاملة لليدين والقدمين والأظافر مع سكراب عطري.",
-      image: "/services/steve/باديكير ايد ورجل.jpg",
+      nameAr: "الحمام المغربي الملكي بالليفة والأعشاب الطبيعية",
+      nameEn: "Royal Moroccan Hammam Ritual",
+      category: "VIP_PACKAGES",
+      price: 650,
+      durationMinutes: 75,
+      description: "طقوس الحمام المغربي بالصابون البلدي والطمي البركاني والتدليك لتجديد البشرة.",
+      image: "/services/steve/moroccan-bath.jpg",
       sortOrder: 20,
     },
     {
-      nameAr: "باديكير علاجي للقدمين",
-      nameEn: "Medical Foot Spa",
-      category: "BODY_CARE",
-      price: 450,
-      durationMinutes: 45,
-      description: "علاج التشققات والجلد القاسي بمستحضرات طبية مرطبة عميقة.",
-      image: "/services/steve/باديكير علاجي.jpg",
+      nameAr: "جلسة الساونا الخشبية والجاكوزي الاستشفائي",
+      nameEn: "Cedar Sauna & Hydro Jacuzzi",
+      category: "VIP_PACKAGES",
+      price: 550,
+      durationMinutes: 60,
+      description: "جلسة استشفاء وتنشيط للدورة الدموية داخل جناح الساونا والجاكوزي الفندقي.",
+      image: "/services/steve/jacuzzi-suite.jpg",
       sortOrder: 21,
     },
     {
-      nameAr: "باديكير سبا بالبارافين والزيوت",
-      nameEn: "Paraffin Spa Pedicure",
-      category: "BODY_CARE",
-      price: 650,
+      nameAr: "مساج الأحجار الساخنة والاسترخاء العميق",
+      nameEn: "Hot Stone Deep Relaxation",
+      category: "VIP_PACKAGES",
+      price: 500,
       durationMinutes: 60,
-      description: "تجربة استرخاء فاخرة مع حمام الشمع والبارافين واللافندر.",
-      image: "/services/steve/باديكير سبا.jpg",
+      description: "جلسة مساج علاجية بالأحجار البركانية الساخنة لفك تيبس الظهر والرقبة.",
+      image: "/services/steve/hot-stone-massage.jpg",
       sortOrder: 22,
     },
     {
-      nameAr: "واكس الوجه بالكامل (Full Face Wax)",
-      nameEn: "Full Face Grooming Wax",
-      category: "WAXING",
-      price: 150,
-      durationMinutes: 15,
-      description: "إزالة الشعر الزائد بالوجه والوجنتين بشمع لطيف بارد ومهدئ.",
-      image: "/services/steve/واكس وجه بالكامل.jpg",
+      nameAr: "مساج الجسم الكامل بالزيوت العطرية الدافئة",
+      nameEn: "Full Body Aromatic Massage",
+      category: "VIP_PACKAGES",
+      price: 450,
+      durationMinutes: 60,
+      description: "تدليك شامل للاسترخاء الكامل وتخفيف ضغوط العمل بأجود الزيوت العطرية.",
+      image: "/services/steve/full-body-massage.jpg",
       sortOrder: 23,
     },
+
+    // KIDS (1)
     {
-      nameAr: "واكس أنف وأذن (Nose & Ear)",
-      nameEn: "Nose & Ear Wax",
-      category: "WAXING",
-      price: 90,
-      durationMinutes: 10,
-      description: "إزالة سريعة وآمنة للشعر غير المرغوب فيه بالأنف والأذن.",
-      image: "/services/steve/واكس انف واذن.jpg",
+      nameAr: "قصة ستيف للطفل الأنيق (Steve Junior VIP Cut)",
+      nameEn: "Steve Junior Kids Cut",
+      category: "KIDS",
+      price: 130,
+      durationMinutes: 25,
+      description: "حلاقة لطيفة وهادئة للأطفال مع تصفيف أنيق وتجربة مريحة وممتعة.",
+      image: "/services/steve/kids-vip-cut.jpg",
       sortOrder: 24,
-    },
-    // HAIR TREATMENTS
-    {
-      nameAr: "حمام كريم مغذي بالبخار",
-      nameEn: "Nourishing Steam Cream Mask",
-      category: "TREATMENT_HAIR",
-      price: 280,
-      durationMinutes: 30,
-      description: "ترطيب عميق وتقوية لبصيلات الشعر مع مساج مهدئ لفروة الرأس.",
-      image: "/services/steve/حمام كريم مغذي.jpg",
-      sortOrder: 25,
-    },
-    {
-      nameAr: "حمام زيت سيلكس العلاجي (Silx)",
-      nameEn: "Silx Hair Oil Treatment",
-      category: "TREATMENT_HAIR",
-      price: 350,
-      durationMinutes: 30,
-      description: "تغذية وعلاج للهيشان والجفاف بزيوت طبيعية غنية.",
-      image: "/services/steve/حمام زيت علاجي.jpg",
-      sortOrder: 26,
-    },
-    {
-      nameAr: "حمام زيت الأرجان المغربي الأصلي",
-      nameEn: "Moroccan Argan Oil Therapy",
-      category: "TREATMENT_HAIR",
-      price: 450,
-      durationMinutes: 35,
-      description: "إعادة الحيوية واللمعان الطبيعي للشعر التالف والمجهد.",
-      image: "/services/steve/حمام زيت أرجان.jpg",
-      sortOrder: 27,
-    },
-    {
-      nameAr: "حمام زيت بوندكس لترميم الروابط (Bondex)",
-      nameEn: "Bondex Bond Repair",
-      category: "TREATMENT_HAIR",
-      price: 600,
-      durationMinutes: 40,
-      description: "ترميم روابط الشعر الداخلية وحمايته من التقصف.",
-      image: "/services/steve/حمام زيت بوندكس.jpg",
-      sortOrder: 28,
-    },
-    {
-      nameAr: "ماسك أعشاب طبيعية منقي للفروة",
-      nameEn: "Natural Herbal Scalp Mask",
-      category: "TREATMENT_HAIR",
-      price: 350,
-      durationMinutes: 30,
-      description: "تهدئة فروة الرأس وعلاج القشرة بالخلاصات العشبية الطبيعية.",
-      image: "/services/steve/ماسك اعشاب طبيعية.jpg",
-      sortOrder: 29,
-    },
-    {
-      nameAr: "تريتمنت بارد لتنشيط البصيلات",
-      nameEn: "Cold Follicle Treatment",
-      category: "TREATMENT_HAIR",
-      price: 850,
-      durationMinutes: 45,
-      description: "جلسة تبريد وعلاج مكثف لتنشيط الفروة ومنع تساقط الشعر.",
-      image: "/services/steve/تريد منت بارد.jpg",
-      sortOrder: 30,
-    },
-    {
-      nameAr: "جلسة جذور كافيار محفزة للنمو",
-      nameEn: "Caviar Root Boost",
-      category: "TREATMENT_HAIR",
-      price: 1100,
-      durationMinutes: 45,
-      description: "تحفيز عميق للجذور بخلاصة الكافيار لتعزيز الكثافة.",
-      image: "/services/steve/جلسة جذور كافيار.jpg",
-      sortOrder: 31,
-    },
-    {
-      nameAr: "جلسة كافيار ملكي للشعر بالكامل",
-      nameEn: "Royal Caviar Hair Therapy",
-      category: "TREATMENT_HAIR",
-      price: 2200,
-      durationMinutes: 60,
-      description: "تغذية شاملة بالكافيار لاستعادة النعومة الفائقة والانسيابية.",
-      image: "/services/steve/جلسة كافيار ملكي.jpg",
-      sortOrder: 32,
-    },
-    {
-      nameAr: "جلسة كافيار فيلر لإعادة بناء الشعر",
-      nameEn: "Caviar Filler Reconstruction",
-      category: "TREATMENT_HAIR",
-      price: 2800,
-      durationMinutes: 75,
-      description: "إعادة بناء كاملة لألياف الشعر التالف مع حماية حرارية طويلة الأمد.",
-      image: "/services/steve/جلسة كافيار فيلر.jpg",
-      sortOrder: 33,
-    },
-    // VIP SPA BATHS
-    {
-      nameAr: "حمام مغربي رجالي متكامل",
-      nameEn: "Men Moroccan Bath",
-      category: "VIP_PACKAGES",
-      price: 650,
-      durationMinutes: 60,
-      description: "حمام مغربي أصلي بالصابون البلدي والليفة وإزالة الجلد الميت في البخار.",
-      image: "/services/steve/حمام مغربي.jpg",
-      sortOrder: 34,
-    },
-    {
-      nameAr: "حمام تركي رجالي بالفوم",
-      nameEn: "Men Turkish Foam Bath",
-      category: "VIP_PACKAGES",
-      price: 950,
-      durationMinutes: 75,
-      description: "تجربة الحمام التركي برغوة الصابون الغنية وتدليك استرخائي.",
-      image: "/services/steve/حمام تركي.jpg",
-      sortOrder: 35,
-    },
-    {
-      nameAr: "حمام إيراني استجمامي",
-      nameEn: "Iranian Relaxation Bath",
-      category: "VIP_PACKAGES",
-      price: 1200,
-      durationMinutes: 90,
-      description: "تقشير وتفتيح عميق بالخلطات الإيرانية الطبيعية لتجديد نشاط الجسم.",
-      image: "/services/steve/حمام ايراني.jpg",
-      sortOrder: 36,
-    },
-    {
-      nameAr: "حمام رويال وأورينتال VIP",
-      nameEn: "Royal & Oriental VIP Bath",
-      category: "VIP_PACKAGES",
-      price: 1500,
-      durationMinutes: 100,
-      description: "أرقى باقات الاستحمام الملكي بالأعشاب والعود والمسك والزيوت العطرية.",
-      image: "/services/steve/حمام اورينتال.jpg",
-      sortOrder: 37,
     },
   ];
 
   for (const s of services) {
     await prisma.service.create({ data: s });
   }
-  console.log("✅ 37 Authentic Men's Services seeded with /services/steve/ photos!");
+  console.log("✅ 24 Original STEVE Services seeded cleanly!");
 
-  // 7. Curated Steve VIP Offers
+  // 7. Curated STEVE Offers (Clean photos + Original Hadayek El Kobba packages)
   const offers = [
     {
-      titleAr: "باقة ستيف الكلاسيكية VIP (شعر + دقن بخار + بشرة)",
+      titleAr: "باقة ستيف الكلاسيك اليومية (شعر + لحية بخار + ماسك)",
       badge: "الأكثر طلباً 🔥",
-      price: 399,
-      oldPrice: 650,
-      discountPercent: 39,
-      image: "/offers/offer-combo-299.jpg",
+      price: 349,
+      oldPrice: 540,
+      discountPercent: 35,
+      image: "/offers/steve-signature-combo.jpg",
       description:
-        "تجربة متكاملة تشمل: قص شعر وتدريج عصري + تحديد ورسم الذقن بالبخار والموس الإيطالي + تنظيف بشرة كلاسيك بالماسك وحمام كريم مغذي.",
+        "تجربة ستيف المتكاملة: قص وتدريج الشعر + تحديد ورسم اللحية بالبخار والفوطة الساخنة + غسيل ومنظف بشرة سريع + واكس أنف وأذن.",
       features: JSON.stringify([
-        "قص شعر وتدريج احترافي + سيشوار",
-        "حلاقة وتحديد الذقن بالبخار والفوطة الساخنة",
-        "جلسة تنظيف بشرة وماسك نضارة",
-        "حمام كريم مغذي للشعر وفوطة استخدام واحد",
+        "قص وتدريج الشعر + سيشوار وتصفيف",
+        "رسم وتحديد اللحية بالبخار والموس الإيطالي",
+        "غسيل بشرة بالماسك المنعش",
+        "واكس أنف وأذن وتثبيت اللوك النهائي",
       ]),
       branchId: steveBranch.id,
       sortOrder: 1,
     },
     {
-      titleAr: "باكدج الرجل العصري والعناية الملكية",
-      badge: "وفر 40% ⚡",
-      price: 999,
-      oldPrice: 1650,
-      discountPercent: 40,
-      image: "/offers/offer-vip-care-1499.jpg",
+      titleAr: "باكدج الرجل العصري (شعر + لحية + هيدرافيشال + حمام زيت)",
+      badge: "عرض حدائق القبة ⚡",
+      price: 699,
+      oldPrice: 1050,
+      discountPercent: 33,
+      image: "/offers/steve-hydrafacial-vip.jpg",
       description:
-        "حلاقة شعر + تحديد دقن + جلسة هيدرافيشال لتنظيف البشرة العميق + باديكير يدين وقدمين + واكس وجه وأنْف وأذن + حمام زيت أرجان.",
+        "تجديد كامل للإطلالة والبشرة: قص شعر ولحية VIP + جلسة هيدرافيشال ستيف العميقة + حمام زيت أرجان للشعر + واكس وجه.",
       features: JSON.stringify([
-        "قص شعر وتحديد ذقن VIP",
-        "جلسة هيدرافيشال لتنظيف البشرة العميق",
-        "باديكير يدين وقدمين متكامل",
-        "حمام زيت أرجان مغربي + واكس وجه كامل",
+        "قص وتدريج الشعر + رسم اللحية بالبخار",
+        "جلسة هيدرافيشال ستيف (9 مراحل)",
+        "جلسة حمام زيت الأرجان المغربي للشعر",
+        "واكس كامل للوجه وفوط صحية معقمة",
       ]),
       branchId: steveBranch.id,
       sortOrder: 2,
     },
     {
-      titleAr: "باقة العريس الملكية الشاملة (Steve Groom VIP)",
-      badge: "تجربة العريس 🤵",
-      price: 2500,
-      oldPrice: 3800,
-      discountPercent: 34,
-      image: "/offers/offer-groom-vip-3500-full.jpg",
+      titleAr: "باكدج السبا والاسترخاء الملكي (مغربي + ساونا + باديكير)",
+      badge: "استجمام VIP 👑",
+      price: 1299,
+      oldPrice: 1900,
+      discountPercent: 32,
+      image: "/offers/steve-spa-hammam.jpg",
       description:
-        "التجهيز الكامل لليلة العمر: قص شعر ملكي + رسم اللحية بالبخار + حمام رويال ومغربي متكامل + تنظيف بشرة هيدرافيشال ملكي 11 مرحلة + باديكير سبا + تعطير وثبات اللوك.",
+        "يوم استجمام متكامل في جناح ستيف الخاص: حمام مغربي ملكي + ساونا وجاكوزي + مساج استرخائي + باديكير سبا + قص شعر وتحديد لحية.",
       features: JSON.stringify([
-        "قص شعر وتدريج ملكي + رسم ذقن بالبخار",
-        "حمام رويال ومغربي متكامل + مساج استرخائي",
-        "جلسة هيدرافيشال ملكية 11 مرحلة للبشرة",
-        "باديكير سبا بالبارافين + تثبيت اللوك النهائي",
+        "الحمام المغربي الملكي بالأعشاب والليفة",
+        "جلسة ساونا وجاكوزي + مساج بالزيوت",
+        "باديكير ستيف السبا للقدمين واليدين",
+        "قص شعر وتحديد لحية VIP مجاناً",
       ]),
       branchId: steveBranch.id,
       sortOrder: 3,
+    },
+    {
+      titleAr: "باقة عريس ستيف الملكية الشاملة (Steve Royal Groom)",
+      badge: "تجهيز العريس 🤵",
+      price: 2199,
+      oldPrice: 3200,
+      discountPercent: 31,
+      image: "/offers/steve-groom-royal.jpg",
+      description:
+        "التجهيز المثالي لليلة العمر في قلب حدائق القبة: قصة العريس الملكية + لحية بخار + هيدرافيشال كامل + كافيار شعر + حمام مغربي + باديكير + تثبيت اللوك.",
+      features: JSON.stringify([
+        "تصميم وتدريج إطلالة العريس + رسم اللحية بالبخار",
+        "جلسة هيدرافيشال عميقة + ماسك ذهب للعين",
+        "حمام مغربي ملكي + مساج استرخائي كامل",
+        "ترميم الشعر بالكافيار + باديكير ومانيكير",
+      ]),
+      branchId: steveBranch.id,
+      sortOrder: 4,
     },
   ];
 
   for (const o of offers) {
     await prisma.offer.create({ data: o });
   }
-  console.log("✅ 3 Curated STEVE VIP Offers seeded!");
+  console.log("✅ 4 Original STEVE VIP Offers seeded!");
 
   // 8. Retail Grooming Products & Salon Consumables
   const products = [
@@ -670,7 +568,7 @@ async function seed() {
       usageType: "RETAIL",
       unit: "PIECE",
       branchId: steveBranch.id,
-      image: "/services/steve/حلاقة شعر.jpg",
+      image: "/services/steve/groom-signature-style.jpg",
     },
     {
       nameAr: "سيروم وزيت ترطيب اللحية بالعود والأرجان (Beard Elixir)",
@@ -684,7 +582,7 @@ async function seed() {
       usageType: "RETAIL",
       unit: "BOTTLE",
       branchId: steveBranch.id,
-      image: "/services/steve/حلاقة دقن بالبخار.jpg",
+      image: "/services/steve/beard-steam-ritual.jpg",
     },
     {
       nameAr: "عطر ستيف رجالي أو دي بارفيوم 100 مل (STEVE Noir)",
@@ -713,7 +611,7 @@ async function seed() {
       unit: "PIECE",
       estimatedUsesPerUnit: 1,
       branchId: steveBranch.id,
-      image: "/services/steve/حلاقة شيفينج.jpg",
+      image: "/services/steve/hot-towel-shave.jpg",
     },
     {
       nameAr: "فوط صحية معقمة للاستخدام الواحد + طوق رقبة",
@@ -728,7 +626,7 @@ async function seed() {
       unit: "PIECE",
       estimatedUsesPerUnit: 1,
       branchId: steveBranch.id,
-      image: "/services/steve/تنظيف بشرة عادي.jpg",
+      image: "/services/steve/charcoal-mask.jpg",
     },
   ];
 
@@ -737,7 +635,7 @@ async function seed() {
   }
   console.log("✅ 5 Grooming Products & Consumables seeded!");
 
-  console.log("🎉 STEVE BARBER STUDIO (Hadayek El Kobba) DATABASE SEEDING COMPLETED!");
+  console.log("🎉 STEVE GENTLEMEN'S STUDIO SEED COMPLETED CLEANLY!");
 }
 
 seed()

@@ -551,7 +551,7 @@ export default function StaffArchiveManagementTab({
                 className="py-2 px-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs focus:outline-none focus:border-amber-400"
               >
                 <option value="ALL">كافة الأقسام والكيانات</option>
-                <option value="DAKN">💈 صالون صالون ستيف (رجالي)</option>
+                <option value="DAKN">💈 صالون ستيف (رجالي)</option>
                 <option value="HAMMAM">🧖‍♀️ جناح ستيف VIP للعناية</option>
                 <option value="NEWSKIN">✨ عيادة ستيف كير (New Skin VIP)</option>
                 <option value="MANAGEMENT">👑 إدارة وحسابات</option>
@@ -662,7 +662,7 @@ export default function StaffArchiveManagementTab({
                       <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-amber-400/50 bg-white shrink-0 shadow-md">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={dossier.photoUrl || "/services/steve/حلاقة شعر.jpg"}
+                          src={dossier.photoUrl || "/services/steve/precision-haircut.jpg"}
                           alt={dossier.fullName}
                           className="w-full h-full object-cover"
                         />
@@ -900,7 +900,7 @@ export default function StaffArchiveManagementTab({
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={app.personalPhoto || "/services/steve/حلاقة شعر.jpg"}
+                        src={app.personalPhoto || "/services/steve/precision-haircut.jpg"}
                         alt={app.fullName}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
@@ -1128,7 +1128,7 @@ export default function StaffArchiveManagementTab({
             {/* Poster Titles */}
             <div className="space-y-1">
               <span className="text-[11px] font-bold text-amber-700 font-mono tracking-widest block">
-                ★ DAKN EL BASHA VIP RECRUITMENT ★
+                ★ STEVE GENTLEMEN STUDIO RECRUITMENT ★
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900">
                 انضم إلى نخبة خبراء صالون ستيف الملكية
@@ -1217,7 +1217,7 @@ export default function StaffArchiveManagementTab({
                 <div className="w-12 h-12 rounded-2xl overflow-hidden border-2 border-amber-400 bg-white shadow-md">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={viewingDossier.photoUrl || "/services/steve/حلاقة شعر.jpg"}
+                    src={viewingDossier.photoUrl || "/services/steve/precision-haircut.jpg"}
                     alt={viewingDossier.fullName}
                     className="w-full h-full object-cover"
                   />
@@ -1466,7 +1466,7 @@ export default function StaffArchiveManagementTab({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={viewingApplication.personalPhoto || "/services/steve/حلاقة شعر.jpg"}
+                    src={viewingApplication.personalPhoto || "/services/steve/precision-haircut.jpg"}
                     alt={viewingApplication.fullName}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
@@ -1633,7 +1633,7 @@ export default function StaffArchiveManagementTab({
                   <span className="text-[10px] text-slate-500 block mb-1">الكيان / القسم المرغوب:</span>
                   <span className="text-amber-700 font-bold">
                     {viewingApplication.targetDepartment === "DAKN"
-                      ? "💈 صالون صالون ستيف (رجالي)"
+                      ? "💈 صالون ستيف (رجالي)"
                       : viewingApplication.targetDepartment === "HAMMAM"
                       ? "🧖‍♀️ جناح ستيف VIP للعناية"
                       : viewingApplication.targetDepartment === "NEWSKIN"
@@ -2080,7 +2080,7 @@ export default function StaffArchiveManagementTab({
                     onChange={(e) => setDossierForm({ ...dossierForm, department: e.target.value })}
                     className="w-full py-2 px-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 focus:outline-none focus:border-amber-400"
                   >
-                    <option value="DAKN">💈 صالون صالون ستيف (رجالي)</option>
+                    <option value="DAKN">💈 صالون ستيف (رجالي)</option>
                     <option value="HAMMAM">🧖‍♀️ جناح ستيف VIP للعناية</option>
                     <option value="NEWSKIN">✨ جناح العناية بالبشرة (ليزر وتجميل)</option>
                     <option value="MANAGEMENT">👑 إدارة وحسابات</option>

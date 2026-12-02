@@ -93,7 +93,8 @@ export default function CashierPosPage() {
   // Generate Crisp QR Code for the receipt
   useEffect(() => {
     if (lastPrintedTicket) {
-      const qrData = `https://steve-salon.vercel.app/receipt?ticket=${lastPrintedTicket.ticketNumber || lastPrintedTicket.id}&amount=${lastPrintedTicket.finalAmount}`;
+      const origin = typeof window !== "undefined" ? window.location.origin : "https://steve-wine.vercel.app";
+      const qrData = `${origin}/receipt?ticket=${lastPrintedTicket.ticketNumber || lastPrintedTicket.id}&amount=${lastPrintedTicket.finalAmount}`;
       QRCode.toDataURL(qrData, {
         width: 180,
         margin: 1,
@@ -835,16 +836,16 @@ export default function CashierPosPage() {
       isNewSkinTheme;
 
     const brandName = isNewSkin
-      ? "جناح العناية بالبشرة (جلدية وليزر)"
+      ? "جناح العناية بالبشرة"
       : isHammam
       ? "جناح ستيف VIP للعناية والسبا"
-      : "صالون صالون ستيف VIP (رجالي)";
+      : "صالون ستيف للرجال VIP";
 
     const brandSub = isNewSkin
-      ? "NEW SKIN CLINIC & LASER VIP"
+      ? "STEVE SKIN CARE & FACIAL STUDIO"
       : isHammam
-      ? "HAMMAM EL BASHA - LUXURY WOMEN SPA"
-      : "DAKN EL BASHA - VIP MEN SALON";
+      ? "STEVE LUXURY SPA & HAMMAM"
+      : "STEVE GENTLEMEN'S STUDIO";
 
     const printWin = window.open("", "_blank", "width=420,height=620");
     if (!printWin) {
@@ -972,8 +973,8 @@ export default function CashierPosPage() {
           <div class="bold" style="font-size: 12px; margin-top: 1px;">${brandName}</div>
           <div style="font-size: 9px; font-weight: 700; letter-spacing: 0.5px; margin-top: 1px;">${brandSub}</div>
           <div style="font-size: 9.5px; margin-top: 2px;">${ticket.branch?.name || "فرع حدائق القبة الملكي"}</div>
-          <div style="font-size: 9px; color: #333;">73 ترعة الجبل، أمام مستشفى سان بول</div>
-          <div style="font-size: 9.5px; font-weight: bold; margin-top: 1px;">الخط الساخن: 01229922695 - 01229922695</div>
+          <div style="font-size: 9px; color: #333;">2 شارع أحمد عيسى، دير الملاك، حدائق القبة</div>
+          <div style="font-size: 9.5px; font-weight: bold; margin-top: 1px;">هاتف وواتساب: 01229922695</div>
         </div>
 
         <div class="dashed-line"></div>
@@ -1316,7 +1317,7 @@ export default function CashierPosPage() {
             <h4>بيانات مقدم الخدمة والفرع:</h4>
             <div><strong>المتخصص المسئول:</strong> ${ticket.specialist?.name || "مدير صالون ستيف"}</div>
             <div><strong>رقم الكرسي / الجناح:</strong> كرسي #${ticket.chairNumber || 1}</div>
-            <div><strong>الفرع:</strong> ${ticket.branch?.name || "فرع حدائق القبة"} (73 شارع ترعة الجبل)</div>
+            <div><strong>الفرع:</strong> ${ticket.branch?.name || "فرع حدائق القبة"} (2 شارع أحمد عيسى، دير الملاك)</div>
             <div><strong>التوقيت:</strong> ${new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })}</div>
           </div>
         </div>
@@ -1640,7 +1641,7 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
           <div>
             <div class="title">صالون ستيف للرجال VIP 👑</div>
             <div style="font-weight: bold; font-size: 14px; color: #555;">تقرير تسليم الوردية وإيراد الخزينة المعتمد (SHIFT AUDIT REPORT)</div>
-            <div style="font-size: 12px; color: #777;">${branchName} • 73 ترعة الجبل أمام مستشفى سان بول</div>
+            <div style="font-size: 12px; color: #777;">${branchName} • 2 شارع أحمد عيسى، دير الملاك، حدائق القبة</div>
           </div>
           <div style="text-align: left;">
             <div class="badge">وردية #${s.shiftNumber || 1}</div>
@@ -3364,23 +3365,23 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
               </h2>
               <p className="text-xs font-black">
                 {lastPrintedTicket.branch?.name?.includes("Skin") || lastPrintedTicket.services?.includes("ليزر")
-                  ? "جناح العناية بالبشرة (جلدية وليزر)"
+                  ? "جناح العناية بالبشرة"
                   : lastPrintedTicket.branch?.name?.includes("حمام") || isWomenTheme
                   ? "جناح ستيف VIP للعناية والسبا"
-                  : "صالون صالون ستيف VIP (رجالي)"}
+                  : "صالون ستيف للرجال VIP"}
               </p>
               <p className="text-[10px] font-mono font-bold tracking-tight text-gray-700">
                 {lastPrintedTicket.branch?.name?.includes("Skin") || lastPrintedTicket.services?.includes("ليزر")
-                  ? "NEW SKIN CLINIC & LASER VIP"
+                  ? "STEVE SKIN CARE STUDIO"
                   : lastPrintedTicket.branch?.name?.includes("حمام") || isWomenTheme
-                  ? "HAMMAM EL BASHA - LUXURY WOMEN SPA"
-                  : "DAKN EL BASHA - VIP MEN SALON"}
+                  ? "STEVE LUXURY SPA & HAMMAM"
+                  : "STEVE GENTLEMEN'S STUDIO"}
               </p>
               <p className="text-[10px] font-bold">
-                {lastPrintedTicket.branch?.name || "فرع حدائق القبة الملكي"}
+                {lastPrintedTicket.branch?.name || "فرع حدائق القبة - القاهرة"}
               </p>
               <p className="text-[9px] text-gray-600">
-                73 ترعة الجبل، أمام مستشفى سان بول • ت: 01229922695
+                2 شارع أحمد عيسى، دير الملاك، حدائق القبة • ت: 01229922695
               </p>
             </div>
 
@@ -3533,10 +3534,10 @@ ${servicesText ? `*الخدمات:* \n${servicesText}\n` : ""}${productsText ? `
             <div className="text-center text-[10px] space-y-1 pt-1.5 border-t border-black">
               <p className="font-bold">{settings?.receiptFooterNotes || "شكراً لزيارتكم صالون ستيف للرجال VIP 👑"}</p>
               <p className="font-mono font-black text-[10px]">
-                خدمة العملاء والحجز: 01229922695 - 01229922695
+                للحجز والاستفسار: 01229922695
               </p>
               <p className="text-[8.5px] text-gray-700">
-                📍 صالون ستيف: 73 ترعة الجبل • 📍 جناح العناية الملكي: 84 ترعة الجبل كينج بارك مول
+                📍 2 شارع أحمد عيسى، منطقة دير الملاك، حدائق القبة، القاهرة
               </p>
               <p className="text-[7.5px] text-gray-500 pt-0.5">
                 تطوير شركة أوركا للحلول البرمجية (Orca Tech) 🐬

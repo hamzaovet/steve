@@ -239,10 +239,10 @@ export default function CCTVMonitoringTab({
       img.crossOrigin = "anonymous";
 
       // Select fallback image based on venue
-      let bgSrc = "/services/steve/حلاقة شعر.jpg";
-      if (cam.venueType === "HAMMAM") bgSrc = "/services/steve/حمام رويال.jpg";
-      if (cam.venueType === "NEWSKIN") bgSrc = "/services/steve/تنظيف بشرة هيدرافيشال ملكي.jpg";
-      if (cam.venueType === "TREASURY") bgSrc = "/services/steve/حلاقة شعر.jpg";
+      let bgSrc = "/services/steve/precision-haircut.jpg";
+      if (cam.venueType === "HAMMAM") bgSrc = "/services/steve/moroccan-bath.jpg";
+      if (cam.venueType === "NEWSKIN") bgSrc = "/services/steve/hydrafacial-royal.jpg";
+      if (cam.venueType === "TREASURY") bgSrc = "/services/steve/precision-haircut.jpg";
 
       img.src = bgSrc;
       img.onload = () => {
@@ -656,7 +656,7 @@ export default function CCTVMonitoringTab({
                   : "bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900"
               }`}
             >
-              💈 صالون صالون ستيف (رجالي)
+              💈 صالون ستيف (رجالي)
             </button>
 
             <button
@@ -747,10 +747,10 @@ export default function CCTVMonitoringTab({
             const isAudioActive = audioActiveCameraId === cam.id;
 
             // Choose appropriate realistic background visual for simulation
-            let fallbackImage = "/services/steve/حلاقة شعر.jpg";
-            if (cam.venueType === "HAMMAM") fallbackImage = "/services/steve/حمام رويال.jpg";
-            if (cam.venueType === "NEWSKIN") fallbackImage = "/services/steve/تنظيف بشرة هيدرافيشال ملكي.jpg";
-            if (cam.venueType === "TREASURY") fallbackImage = "/services/steve/حلاقة شعر.jpg";
+            let fallbackImage = "/services/steve/precision-haircut.jpg";
+            if (cam.venueType === "HAMMAM") fallbackImage = "/services/steve/moroccan-bath.jpg";
+            if (cam.venueType === "NEWSKIN") fallbackImage = "/services/steve/hydrafacial-royal.jpg";
+            if (cam.venueType === "TREASURY") fallbackImage = "/services/steve/precision-haircut.jpg";
 
             return (
               <div
@@ -1130,7 +1130,7 @@ export default function CCTVMonitoringTab({
                     onChange={(e) => setFormData({ ...formData, venueType: e.target.value })}
                     className="w-full py-2 px-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 focus:outline-none focus:border-amber-400"
                   >
-                    <option value="DAKN">💈 صالون صالون ستيف (رجالي)</option>
+                    <option value="DAKN">💈 صالون ستيف (رجالي)</option>
                     <option value="HAMMAM">🧖‍♀️ جناح ستيف VIP للعناية</option>
                     <option value="NEWSKIN">✨ عيادة ستيف كير (New Skin)</option>
                     <option value="TREASURY">💰 الخزنة الفولاذية والكاشير</option>

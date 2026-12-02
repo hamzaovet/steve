@@ -4,7 +4,7 @@ import util from "util";
 
 const execAsync = util.promisify(exec);
 
-// CORS headers to permit local loopback from cloud dashboard (e.g. steve-salon.vercel.app -> localhost:3099)
+// CORS headers to permit local loopback from cloud dashboard (e.g. steve-wine.vercel.app -> localhost:3099)
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",

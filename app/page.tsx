@@ -516,15 +516,36 @@ export default function SteveHomePage() {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2">
-            {/* QR Card Poster Button */}
-            <button
-              onClick={() => setShowQrModal(true)}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition cursor-pointer"
-              title="كارت الـ QR الشامل وبوستر الصالون"
+            {/* Smart Card & QR Page Link */}
+            <Link
+              href="/card"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition"
+              title="الكارت الذكي وبوستر QR وتثبيت التطبيق"
             >
               <QrCode className="w-4 h-4 text-amber-700" />
-              <span className="hidden xl:inline">كارت QR</span>
+              <span className="hidden xl:inline">كارت ستيف QR</span>
+            </Link>
+
+            {/* Quick Print Poster Modal Button */}
+            <button
+              onClick={() => setShowQrModal(true)}
+              className="hidden lg:flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition cursor-pointer"
+              title="طباعة بوستر الـ 3 أكواد"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <span className="hidden xl:inline">بوستر</span>
             </button>
+
+            {/* Desktop Shortcut Download */}
+            <a
+              href="/api/desktop-installer"
+              download="Install-SteveSalon.bat"
+              className="hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition"
+              title="تنزيل أيقونة تشغيل الصالون على سطح المكتب"
+            >
+              <Monitor className="w-4 h-4 text-amber-700" />
+              <span className="hidden xl:inline">أيقونة الديسكتوب</span>
+            </a>
 
             {/* Quick Install Mobile App trigger */}
             <button
@@ -626,11 +647,15 @@ export default function SteveHomePage() {
               قائمة الخدمات ({services.length})
             </button>
             <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
-              <button onClick={() => { setShowQrModal(true); setMobileMenuOpen(false); }} className="flex-1 py-2 px-3 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5">
+              <Link href="/card" onClick={() => setMobileMenuOpen(false)} className="flex-1 py-2 px-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold flex items-center justify-center gap-1.5">
                 <QrCode className="w-4 h-4 text-amber-700" />
-                كارت QR
-              </button>
-              <Link href="/careers" className="flex-1 py-2 px-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold flex items-center justify-center gap-1.5">
+                كارت QR &amp; PWA
+              </Link>
+              <a href="/api/desktop-installer" download="Install-SteveSalon.bat" className="flex-1 py-2 px-3 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5">
+                <Monitor className="w-4 h-4 text-amber-700" />
+                للكمبيوتر
+              </a>
+              <Link href="/careers" className="flex-1 py-2 px-3 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5">
                 <Briefcase className="w-4 h-4" />
                 التوظيف
               </Link>
@@ -734,6 +759,23 @@ export default function SteveHomePage() {
                 <span className="font-mono">{salonPhone}</span>
               </a>
 
+              <Link
+                href="/card"
+                className="px-4 py-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 font-black text-xs flex items-center gap-1.5 shadow-sm transition"
+              >
+                <QrCode className="w-4 h-4 text-amber-700" />
+                <span>كارت ستيف &amp; QR وتثبيت التطبيق</span>
+              </Link>
+
+              <a
+                href="/api/desktop-installer"
+                download="Install-SteveSalon.bat"
+                className="px-4 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs flex items-center gap-1.5 shadow-sm transition"
+              >
+                <Monitor className="w-4 h-4 text-amber-600" />
+                <span>أيقونة الديسكتوب</span>
+              </a>
+
               <a
                 href={mapsUrl}
                 target="_blank"
@@ -754,7 +796,7 @@ export default function SteveHomePage() {
               <div className="col-span-1 row-span-2 relative rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-white aspect-[3/4]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/services/steve/حلاقة شعر.jpg"
+                  src="/services/steve/precision-haircut.jpg"
                   alt="قص الشعر الكلاسيك والتدريج في صالون ستيف"
                   className="w-full h-full object-cover hover:scale-105 transition duration-700"
                 />
@@ -768,7 +810,7 @@ export default function SteveHomePage() {
               <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-lg bg-white aspect-[4/3]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/services/steve/حلاقة دقن بالبخار.jpg"
+                  src="/services/steve/steam-beard-sculpt.jpg"
                   alt="رسم وتحديد الذقن بالبخار"
                   className="w-full h-full object-cover hover:scale-105 transition duration-700"
                 />
@@ -781,7 +823,7 @@ export default function SteveHomePage() {
               <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-lg bg-white aspect-[4/3]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/services/steve/تنظيف بشرة هيدرافيشال ملكي.jpg"
+                  src="/services/steve/hydrafacial-royal.jpg"
                   alt="تنظيف البشرة هيدرافيشال"
                   className="w-full h-full object-cover hover:scale-105 transition duration-700"
                 />
@@ -865,7 +907,7 @@ export default function SteveHomePage() {
                     <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={offer.image || "/services/steve/حمام رويال.jpg"}
+                        src={offer.image || "/offers/steve-signature-combo.jpg"}
                         alt={offer.titleAr}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                       />
@@ -1080,7 +1122,7 @@ export default function SteveHomePage() {
                     <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={srv.image || "/services/steve/حلاقة شعر.jpg"}
+                        src={srv.image || "/services/steve/precision-haircut.jpg"}
                         alt={srv.nameAr}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                       />
@@ -1180,9 +1222,13 @@ export default function SteveHomePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 font-bold">
-            <button onClick={() => setShowQrModal(true)} className="hover:text-amber-700 cursor-pointer flex items-center gap-1">
+            <Link href="/card" className="hover:text-amber-700 flex items-center gap-1">
               <QrCode className="w-4 h-4 text-amber-600" />
-              <span>كارت الـ QR</span>
+              <span>الكارت الذكي &amp; PWA</span>
+            </Link>
+            <button onClick={() => setShowQrModal(true)} className="hover:text-amber-700 cursor-pointer flex items-center gap-1">
+              <Sparkles className="w-4 h-4 text-amber-600" />
+              <span>بوستر QR</span>
             </button>
             <a href="/api/desktop-installer" download="Install-SteveSalon.bat" className="hover:text-amber-700 flex items-center gap-1">
               <Download className="w-4 h-4 text-amber-600" />

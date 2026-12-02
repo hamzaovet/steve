@@ -152,13 +152,13 @@ export default function PrinterDiagnosticsTool({
     const isClinic = selectedBranchForReceipt === "NEWSKIN";
 
     const title = isMen
-      ? "صالون صالون ستيف الملكي VIP"
+      ? "صالون ستيف الملكي VIP"
       : isWomen
       ? "جناح العناية الملكي الملكي وسبا VIP"
       : "عيادات ستيف كير VIP";
 
     const subtitle = isMen
-      ? "DAKN EL BASHA - THERMAL PRINTER TEST"
+      ? "STEVE STUDIO - THERMAL PRINTER TEST"
       : isWomen
       ? "HAMMAM EL BASHA - THERMAL PRINTER TEST"
       : "NEW SKIN CLINIC - THERMAL PRINTER TEST";
@@ -325,7 +325,7 @@ export default function PrinterDiagnosticsTool({
 
           <div class="qr-mock">
             [ QR CODE ]<br/>
-            DAKN VIP
+            STEVE VIP
           </div>
 
           <div class="divider"></div>
@@ -902,14 +902,14 @@ export default function PrinterDiagnosticsTool({
               <div className="w-[300px] bg-white text-black p-5 rounded shadow-2xl font-mono text-[11px] leading-snug text-center space-y-2 select-text">
                 <div className="font-black text-sm">
                   {selectedBranchForReceipt === "DAKN"
-                    ? "صالون صالون ستيف الملكي VIP"
+                    ? "صالون ستيف الملكي VIP"
                     : selectedBranchForReceipt === "HAMMAM"
                     ? "جناح العناية الملكي الملكي وسبا VIP"
                     : "عيادات ستيف كير VIP"}
                 </div>
                 <div className="text-[9px] text-gray-600">
                   {selectedBranchForReceipt === "DAKN"
-                    ? "DAKN EL BASHA - THERMAL 80MM"
+                    ? "STEVE STUDIO - THERMAL 80MM"
                     : selectedBranchForReceipt === "HAMMAM"
                     ? "HAMMAM EL BASHA - THERMAL 80MM"
                     : "NEW SKIN CLINIC - THERMAL 80MM"}

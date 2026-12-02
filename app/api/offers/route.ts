@@ -63,7 +63,7 @@ export async function POST(req: Request) {
         price: Number(price),
         oldPrice: oldPrice ? Number(oldPrice) : null,
         discountPercent: discountPercent ? Number(discountPercent) : null,
-        image: image?.trim() || "/offers/offer-vip-1000.jpg",
+        image: image?.trim() || "/offers/steve-signature-combo.jpg",
         description: description?.trim() || null,
         features: Array.isArray(features) ? JSON.stringify(features) : features || "[]",
         branchId: branchId || null,

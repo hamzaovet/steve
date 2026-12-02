@@ -394,7 +394,7 @@ export default function CareersApplicationPage() {
                     className="w-full py-2.5 px-3.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 focus:outline-none focus:border-amber-400"
                   >
                     <option value="ALL">🌟 متاح للعمل في أي قسم حسب الشاغر</option>
-                    <option value="DAKN">💈 صالون صالون ستيف للرجال (حدائق القبة)</option>
+                    <option value="DAKN">💈 صالون ستيف للرجال (حدائق القبة)</option>
                     <option value="HAMMAM">🧖‍♀️ جناح ستيف VIP للعناية والسبا</option>
                     <option value="NEWSKIN">✨ جناح العناية بالبشرة (جلدية وليزر)</option>
                   </select>
