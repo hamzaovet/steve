@@ -527,9 +527,21 @@ export default function SteveSmartCardPage() {
           </a>
         </section>
 
-        {/* Footer */}
-        <footer className="text-center py-3 text-[11px] text-slate-500 font-semibold">
-          © {new Date().getFullYear()} {studioNameEn} — حدائق القبة
+        {/* Footer & Official Orca Tech Signature */}
+        <footer className="border-t border-amber-200 bg-white py-4 px-4 text-center space-y-1.5 rounded-3xl shadow-sm">
+          <p className="text-[11px] text-slate-700 font-medium">
+            تصميم وتطوير المنظومة الذكية:{" "}
+            <strong className="text-slate-950 font-black">م / حمزة عباس</strong> — شركة{" "}
+            <strong className="text-amber-700 font-black">
+              أوركا للحلول البرمجية والذكاء الاصطناعي (Orca Tech) 🐬
+            </strong>
+          </p>
+          <p className="text-[10px] text-amber-700 font-mono font-black">
+            خدمة الدعم الفني المباشر وتطوير الأنظمة: 01018671000
+          </p>
+          <p className="text-[10px] text-slate-400 font-semibold">
+            جميع الحقوق محفوظة © {new Date().getFullYear()} لـ {studioNameEn} — حدائق القبة
+          </p>
         </footer>
       </div>
 

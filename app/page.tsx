@@ -1240,6 +1240,24 @@ export default function SteveHomePage() {
             </Link>
           </div>
         </div>
+
+        {/* Orca Tech Official Signature Bottom Bar */}
+        <div className="max-w-7xl mx-auto mt-6 pt-5 border-t border-slate-100 text-center space-y-1.5">
+          <p className="text-xs text-slate-500 font-bold">
+            جميع الحقوق محفوظة © {new Date().getFullYear()} لـ{" "}
+            <span className="text-slate-900 font-black">صالون ستيف للرجال VIP — حدائق القبة</span>
+          </p>
+          <p className="text-[11px] text-slate-600 font-medium">
+            تصميم وتطوير المنظومة الذكية:{" "}
+            <strong className="text-slate-950 font-black">م / حمزة عباس</strong> — شركة{" "}
+            <strong className="text-amber-700 font-black">
+              أوركا للحلول البرمجية والذكاء الاصطناعي (Orca Tech) 🐬
+            </strong>
+          </p>
+          <p className="text-[11px] text-amber-700 font-mono font-black">
+            خدمة الدعم الفني المباشر وتطوير الأنظمة: 01018671000
+          </p>
+        </div>
       </footer>
 
       {/* ================================================================

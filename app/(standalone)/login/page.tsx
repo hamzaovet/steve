@@ -235,6 +235,17 @@ export default function StaffLoginPage() {
             <span>💻 أيقونة الديسكتوب</span>
           </a>
         </div>
+
+        {/* Footer Orca Tech Official Signature */}
+        <div className="pt-3 border-t border-slate-100 text-center space-y-1">
+          <p className="text-[10.5px] text-slate-700 font-bold">
+            تصميم وتطوير: <span className="text-slate-950 font-black">م / حمزة عباس</span> — شركة{" "}
+            <span className="text-amber-700 font-black">أوركا للحلول البرمجية (Orca Tech) 🐬</span>
+          </p>
+          <p className="text-[10px] text-amber-700 font-mono font-black">
+            الدعم الفني وتطوير الأنظمة: 01018671000
+          </p>
+        </div>
       </div>
     </div>
   );

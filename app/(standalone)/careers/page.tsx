@@ -718,13 +718,16 @@ export default function CareersApplicationPage() {
           </form>
         )}
 
-        {/* Footer Signature */}
-        <div className="pt-3 border-t border-slate-200 text-center text-[10px] text-amber-600 font-bold flex items-center justify-between">
+        {/* Footer Orca Tech Official Signature */}
+        <div className="pt-3 border-t border-slate-200 text-center text-[10px] font-bold flex flex-col sm:flex-row items-center justify-between gap-2">
           <Link href="/" className="text-slate-500 hover:text-slate-900 transition flex items-center gap-1">
             <ArrowRight className="w-3.5 h-3.5 rotate-180" />
             <span>العودة لصفحة الحجز الرئيسية</span>
           </Link>
-          <span>تطوير شركة أوركا للحلول البرمجية (Orca Tech) 🐬</span>
+          <span className="text-amber-700">
+            تطوير: <strong className="text-slate-900">م / حمزة عباس</strong> — شركة أوركا للحلول البرمجية (Orca Tech) 🐬 •{" "}
+            <span className="font-mono">01018671000</span>
+          </span>
         </div>
       </div>
 

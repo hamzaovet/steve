@@ -225,6 +225,12 @@ export default function CardQRModal({
               <span className="text-[11px] text-slate-400 hidden sm:inline">{originUrl}</span>
             </div>
           </div>
+
+          <div className="text-[10px] text-slate-500 font-bold pt-1">
+            تطوير المنظومة الذكية: <strong className="text-slate-900">م / حمزة عباس</strong> — شركة{" "}
+            <strong className="text-amber-700">أوركا للحلول البرمجية (Orca Tech) 🐬</strong> •{" "}
+            <span className="font-mono">01018671000</span>
+          </div>
         </div>
 
         {/* Footer Actions */}

@@ -265,6 +265,9 @@ export default function PrintableCard({ settings, onClose }: PrintableCardProps)
                   <p className="text-[9px] font-mono font-bold text-amber-700">
                     {phone} • الثلاثاء – الأحد (1م - 1ص) • العطلة الإثنين
                   </p>
+                  <p className="text-[7.5px] font-bold text-slate-400">
+                    تطوير: م / حمزة عباس — أوركا للحلول البرمجية (Orca Tech) 🐬 • 01018671000
+                  </p>
                 </div>
               </div>
             </div>
