@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card-bg: #ffffff;
+  --gold-primary: #b45309;
+  --gold-secondary: #d97706;
+  --gold-soft: #fef3c7;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Architectural Gold & White Luxury Accents */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #92400e 0%, #d97706 50%, #78350f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+}
+
+.gold-border {
+  border-color: rgba(217, 119, 6, 0.25);
+}
+
+.gold-glow {
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.luxury-white-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Professional Print Styles (Thermal 80mm & A4 Invoices) */
+@page {
+  size: auto;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    width: 100% !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  nav,
+  header,
+  footer,
+  aside,
+  button,
+  .no-print-area {
+    display: none !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #thermal-receipt,
+  #thermal-receipt *,
+  #a4-royal-invoice,
+  #a4-royal-invoice *,
+  #shift-handover-receipt,
+  #shift-handover-receipt *,
+  #careers-qr-poster,
+  #careers-qr-poster *,
+  #printable-luxury-card,
+  #printable-luxury-card *,
+  .printable-area,
+  .printable-area * {
+    visibility: visible !important;
+  }
+
+  #thermal-receipt {
+    position: relative !important;
+    display: block !important;
+    width: 78mm !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 3mm 2mm !important;
+    color: #000 !important;
+    background: #fff !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif !important;
+    box-sizing: border-box !important;
+  }
+
+  #a4-royal-invoice {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+    padding: 8mm 12mm !important;
+    color: #000 !important;
+    background: #fff !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif !important;
+    box-sizing: border-box !important;
+  }
+
+  #shift-handover-receipt {
+    position: relative !important;
+    display: block !important;
+    width: 78mm !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 3mm 2mm !important;
+    color: #000 !important;
+    background: #fff !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif !important;
+    box-sizing: border-box !important;
+  }
+}
